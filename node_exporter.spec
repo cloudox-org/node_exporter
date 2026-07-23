@@ -3,7 +3,7 @@
 %global group prometheus
 
 Name: node_exporter
-Version: 1.11.1
+Version: 1.12.1
 Release: 1%{?dist}
 Summary: Prometheus exporter for machine metrics, written in Go with pluggable metric collectors.
 License: ASL 2.0
@@ -55,5 +55,9 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
+* Thu Jul 23 2026 Ivan Garcia <igarcia@cloudox.org> - 1.12.1
+- Initial packaging for the 1.12.1 branch
+- [BUGFIX] perf: Fix perf profiler flag handling
+- [BUGFIX] edac: Fix optional csrow ue_count collection
 * Sat Apr 18 2026 Ivan Garcia <igarcia@cloudox.org> - 1.11.1
 - Initial packaging for the 1.11.1 branch
