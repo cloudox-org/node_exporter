@@ -55,7 +55,7 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Thu Jul 23 2019 Ivan Garcia <igarcia@cloudox.org> - 1.12.1
+* Thu Jul 23 2026 Ivan Garcia <igarcia@cloudox.org> - 1.12.1
 - Initial packaging for the 1.12.1 branch
 - [BUGFIX] perf: Fix perf profiler flag handling
 - [BUGFIX] edac: Fix optional csrow ue_count collection
