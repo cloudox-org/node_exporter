@@ -3,9 +3,9 @@
 %global group prometheus
 
 Name: node_exporter
-Version: 1.12.1
+Version: 1.13.1
 Release: 1%{?dist}
-Summary: Prometheus exporter for machine metrics, written in Go with pluggable metric collectors.
+Summary: Prometheus exporter for hardware and OS metrics
 License: ASL 2.0
 URL:     https://github.com/prometheus/node_exporter
 
@@ -55,9 +55,33 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Thu Jul 23 2026 Ivan Garcia <igarcia@cloudox.org> - 1.12.1
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.13.1-1
+- Update to 1.13.1
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- [BUGFIX] btrfs: Fix device_unused_bytes wrapping around during shrink #3827
+- [BUGFIX] textfile: Fix panic on a metric without HELP after inconsistent help texts #3866
+- 1.13.0: The behavior of node_cpu_frequency_hertz has changed; a new flag
+  --collector.cpufreq.enable-cpufreq-prefix gives cpufreq a dedicated node_cpufreq_ subsystem
+- [CHANGE] netstat: Use procfs parsers for netstat, snmp and snmp6 #3796
+- [CHANGE] edac: Fix no data results #3863
+- [CHANGE] nvme: Deprecate metric nvme_namespace_capacity_bytes #3899
+- [FEATURE] Add tainted collector for /proc/sys/kernel/tainted #3745
+- [FEATURE] Add resctrl collector #3797
+- [ENHANCEMENT] netstat: Add new FreeBSD metrics #3334
+- [ENHANCEMENT] Add chip label to DRM metrics #3572
+- [ENHANCEMENT] diskstats: Add device-mapper backing device info metric #3676
+- [ENHANCEMENT] textfile: Support UTF-8 metric and label names #3729
+- [ENHANCEMENT] ksmd: Add general_profit metric #3778 #3894
+- [BUGFIX] edac: Fix printf-style formatting in slog call #3759
+- [BUGFIX] fibre_channel: Fix crash when attempting to dereference invalid counters #3573
+- [BUGFIX] thermal: Fix collecting Darwin temperatures without CPU power status #3767
+- [BUGFIX] fibrechannel: Fix for ppc64le #3769
+- [BUGFIX] cpu: Revert dup cpu frequency, add node_cpufreq flag #3795
+- [BUGFIX] infiniband: Skip sysfs reads for excluded devices #3824
+- [BUGFIX] bcache: Fix btree_read_average_duration_seconds unit #3828
+* Thu Jul 23 2026 Ivan Garcia <igarcia@cloudox.org> - 1.12.1-1
 - Initial packaging for the 1.12.1 branch
 - [BUGFIX] perf: Fix perf profiler flag handling
 - [BUGFIX] edac: Fix optional csrow ue_count collection
-* Sat Apr 18 2026 Ivan Garcia <igarcia@cloudox.org> - 1.11.1
+* Sat Apr 18 2026 Ivan Garcia <igarcia@cloudox.org> - 1.11.1-1
 - Initial packaging for the 1.11.1 branch
