@@ -4,7 +4,7 @@
 
 Name: node_exporter
 Version: 1.13.1
-Release: 3%{?dist}
+Release: 2%{?dist}
 Summary: Prometheus exporter for hardware and OS metrics
 License: ASL 2.0
 URL:     https://github.com/prometheus/node_exporter
@@ -55,8 +55,6 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Sat Dec 12 2026 Ivan Garcia <igarcia@cloudox.org> - 1.13.1-3
-- Only build, sign and publish RPMs in a main-only release job; pull request runs only build, with a read-only token and no signing key
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.13.1-2
 - Sign RPMs with the packages@cloudox.org GPG key (CADB06584F4D48AB)
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.13.1-1
