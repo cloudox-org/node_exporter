@@ -7,16 +7,20 @@ on:
     branches: [ "main" ]
 
 permissions:
-  contents: write
-  packages: read
+  contents: read
 
 jobs:
   build-rpms:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -30,8 +34,49 @@ jobs:
           sudo ln -sf /usr/bin/podman /usr/bin/docker
           make all
 
-      - name: Signing RPMS
+      - name: Uploading unsigned RPMS
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-rpms
+          path: |
+            el8/*.rpm
+            el9/*.rpm
+            el10/*.rpm
+          if-no-files-found: error
+          retention-days: 1
+
+  # Runs only for pushes to main. The signing key is a secret of the "release"
+  # environment, whose deployment branch policy allows only main, so pull request
+  # runs (even with a modified workflow) can never read it.
+  sign-and-release:
+    needs: build-rpms
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      packages: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Downloading unsigned RPMS
+        uses: actions/download-artifact@v4
+        with:
+          name: unsigned-rpms
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Signing RPMS
         env:
           RPM_GPG_PRIVATE_KEY: ${{ secrets.RPM_GPG_PRIVATE_KEY }}
         run: |
@@ -51,7 +96,6 @@ jobs:
           done
 
       - name: Publishing release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
