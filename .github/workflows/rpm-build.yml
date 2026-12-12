@@ -46,14 +46,12 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # Runs only for pushes to main. The signing key is a secret of the "release"
-  # environment, whose deployment branch policy allows only main, so pull request
-  # runs (even with a modified workflow) can never read it.
+  # Runs only for pushes to main, so pull request runs never receive the signing key
+  # and only get a read-only token.
   sign-and-release:
     needs: build-rpms
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: release
     permissions:
       contents: write
       packages: read

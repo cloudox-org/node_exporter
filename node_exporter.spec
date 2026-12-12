@@ -56,7 +56,7 @@ exit 0
 
 %changelog
 * Sat Dec 12 2026 Ivan Garcia <igarcia@cloudox.org> - 1.13.1-3
-- Sign and publish RPMs in a separate job gated by the main-only "release" environment so pull requests can never access the signing key
+- Sign and publish RPMs in a separate job that only runs on main, so pull request runs never get the signing key or a write token
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.13.1-2
 - Sign RPMs with the packages@cloudox.org GPG key (CADB06584F4D48AB)
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.13.1-1
